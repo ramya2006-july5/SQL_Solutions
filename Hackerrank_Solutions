@@ -1,0 +1,52 @@
+Weather Observation Station 15
+
+SELECT ROUND(LONG_W, 4)
+FROM STATION
+WHERE LAT_N = (
+    SELECT MAX(LAT_N)
+    FROM STATION
+    WHERE LAT_N < 137.2345
+);
+
+Weather Observation Station 16
+
+SELECT ROUND(MIN(LAT_N), 4)
+FROM STATION
+WHERE LAT_N > 38.7780;
+
+Weather Observation Station 17
+
+SELECT ROUND(LONG_W, 4)
+FROM STATION
+WHERE LAT_N = (
+    SELECT MIN(LAT_N)
+    FROM STATION
+    WHERE LAT_N > 38.7780
+);
+
+Weather Observation Station 19
+
+SELECT ROUND(
+    SQRT(
+        POWER(P1 - P3, 2) +
+        POWER(P2 - P4, 2)
+    ), 4
+)
+FROM (
+    SELECT
+        MIN(LAT_N) AS P1,
+        MIN(LONG_W) AS P2,
+        MAX(LAT_N) AS P3,
+        MAX(LONG_W) AS P4
+    FROM STATION
+) AS POINTS;
+
+Higher Than 75 Marks
+
+SELECT Name
+FROM STUDENTS
+WHERE Marks > 75
+ORDER BY RIGHT(Name,3)
+ORDER BY ID;/
+
+
